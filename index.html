@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>MedLex V-alpha</title>
+<title>MedLex - 의학용어 학습</title>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VDKQDNNYHS"></script>
 
@@ -1417,6 +1417,190 @@ body {
 .restore-main { flex: 1; min-width: 0; }
 .restore-title { font-size: 14px; color: var(--text); }
 .restore-sub { margin-top: 2px; font-size: 12px; color: var(--text2); }
+
+/* ── MedLex 재편: 핵심 학습 흐름 중심 ── */
+/* 설정의 일회성 안내와 PC 중심 단축키·수동 레이아웃 조작은 기본 화면에서 제외 */
+.settings-tabs [data-tab="shortcuts"], #tab-shortcuts,
+#tab-prefs .pref-section:first-child,
+#tab-prefs .pref-section:nth-child(2) { display:none !important; }
+/* 수치가 과도하게 정밀해 보일 수 있는 모델 추정 지표는 기록 화면에서 제외 */
+.streak-right, .stats-screen .stat-section:has(#knowledgeChart) { display:none !important; }
+/* 단어 추가가 주 기능이므로 단축키 배지는 숨겨 화면 잡음을 줄임 */
+.kbd-badge { display:none !important; }
+/* 학습 설정은 핵심 선택지만 노출 */
+#quizOnlyOptions .option-grid.cols3 [data-val="random"] { display:none !important; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   MedLex UI Refresh — calm clinical / editorial study workspace
+   Visual-only layer: preserves existing markup, IDs and behavior.
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --surface2: #edf2f3;
+  --border: #dce5e8;
+  --text: #182b3a;
+  --text2: #60717d;
+  --text3: #7a8992;
+  --accent: #24445b;
+  --accent2: #438b86;
+  --accent-light: #e3f0ef;
+  --danger: #bd5549;
+  --danger-light: #faeae7;
+  --gold: #b8873e;
+  --gold-light: #f8f0df;
+  --purple: #7564a6;
+  --purple-light: #efecf7;
+  --shadow: 0 3px 12px rgba(24,43,58,.055);
+  --shadow-lg: 0 16px 42px rgba(24,43,58,.14);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --app-max-width: 900px;
+  --transition: all .2s ease;
+}
+[data-theme="dark"] {
+  --bg: #111a20;
+  --surface: #1a2831;
+  --surface2: #22333d;
+  --border: #30434e;
+  --text: #e8eff2;
+  --text2: #b0c0c8;
+  --text3: #8fa2ac;
+  --accent: #a9d1d0;
+  --accent2: #6fb4ad;
+  --accent-light: #263e42;
+  --danger: #e18a7e;
+  --danger-light: #402b2b;
+  --gold: #d8b16c;
+  --gold-light: #3b3427;
+  --purple: #b2a2dc;
+  --purple-light: #342e47;
+  --shadow: 0 3px 14px rgba(0,0,0,.18);
+  --shadow-lg: 0 16px 42px rgba(0,0,0,.35);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background:var(--bg); color:var(--text); }
+#app { max-width:900px; background:var(--bg); padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+.header { padding:15px 24px; gap:12px; background:color-mix(in srgb, var(--surface) 94%, transparent); border-bottom:1px solid var(--border); box-shadow:0 2px 12px rgba(24,43,58,.035); backdrop-filter:blur(14px); }
+.header-logo { font-family:'DM Sans',sans-serif; font-size:23px; font-weight:800; letter-spacing:-1.1px; color:var(--accent); }
+.header-logo span { font-family:'DM Sans',sans-serif; font-size:11px; font-style:normal; font-weight:600; letter-spacing:.02em; color:var(--text3); margin-left:7px; }
+.icon-btn { width:auto; min-width:42px; height:40px; padding:0 12px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--text2); }
+.icon-btn:hover { border-color:var(--accent2); background:var(--accent-light); color:var(--accent); }
+.icon-btn .icon-label { font-size:12px; font-weight:650; }
+
+/* Home overview */
+.today-hero { margin:22px 24px 18px; min-height:150px; padding:22px 24px; border:1px solid rgba(255,255,255,.12); border-radius:22px; background:linear-gradient(118deg,#203e55 0%,#28566a 58%,#397f7b 100%); color:#fff; box-shadow:0 12px 28px rgba(32,62,85,.18); position:relative; overflow:hidden; }
+.today-hero:after { content:""; position:absolute; width:230px; height:230px; right:-76px; top:-120px; border:1px solid rgba(255,255,255,.13); border-radius:50%; box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025); pointer-events:none; }
+.th-label { font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; opacity:.78; }
+.th-num { margin-top:6px; font-family:'DM Sans',sans-serif; font-size:46px; font-weight:750; line-height:1; letter-spacing:-2px; }
+.th-num small { font-size:15px; font-weight:600; letter-spacing:0; }
+.th-sub { margin-top:8px; font-size:12px; opacity:.78; }
+.th-side { position:relative; z-index:1; gap:12px; }
+.th-streak { font-size:12px; font-weight:650; opacity:.9; }
+.th-btn { padding:10px 18px; border-radius:11px; background:#fff; color:#24445b; font-size:13px; font-weight:750; box-shadow:0 3px 10px rgba(0,0,0,.1); }
+.th-btn:hover { transform:translateY(-1px); }
+.search-bar { margin:0 24px 12px; }
+.search-bar input { min-height:48px; padding:12px 16px 12px 44px; border:1px solid var(--border); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); font-size:14px; }
+.search-bar input:focus { border-color:var(--accent2); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 14%,transparent); }
+.folder-bar { margin:0 24px 16px; gap:10px; }
+.folder-select,.folder-manage-btn,.sort-select { min-height:40px; border:1px solid var(--border); border-radius:11px; background:var(--surface); }
+.folder-select { padding:9px 13px; }
+.folder-manage-btn { padding:8px 14px; }
+.stats-bar { margin:0 24px 12px; gap:9px; }
+.stats-count { color:var(--text2); font-size:12px; font-weight:700; }
+.sort-select { padding:7px 10px; color:var(--text2); font-size:12px; }
+.filter-tabs { gap:6px; }
+.filter-tab,.meaning-toggle { padding:7px 11px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text2); font-size:11px; font-weight:700; }
+.filter-tab.active { border-color:var(--accent); background:var(--accent); color:#fff; }
+.meaning-toggle { border-color:color-mix(in srgb,var(--accent2) 40%,var(--border)); color:var(--accent); }
+.word-list { padding:4px 24px 110px; gap:12px; }
+.word-card { border-radius:17px; }
+.card-front,.card-back { min-height:116px; padding:18px 19px; border:1px solid var(--border); border-radius:17px; box-shadow:0 3px 12px rgba(24,43,58,.045); }
+.word-card:hover .card-front { border-color:color-mix(in srgb,var(--accent2) 55%,var(--border)); box-shadow:0 7px 20px rgba(24,43,58,.08); }
+
+/* Study setup and active learning */
+.study-setup,.stats-screen,.analyze-screen { padding:26px 24px 110px; }
+.setup-title,.stats-title { font-family:'DM Sans',sans-serif; font-size:25px; font-weight:800; letter-spacing:-.8px; color:var(--text); }
+.setup-subtitle,.stats-sub { margin-top:6px; color:var(--text2); font-size:13px; line-height:1.6; }
+.mode-selector { padding:5px; border:1px solid var(--border); border-radius:14px; background:var(--surface2); }
+.mode-btn { border-radius:10px; font-weight:700; }
+.mode-btn.active { background:var(--surface); color:var(--accent); box-shadow:0 2px 8px rgba(24,43,58,.08); }
+.setup-section { margin-top:22px; padding:17px; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+.setup-section-title { margin-bottom:12px; color:var(--text); font-size:13px; font-weight:800; }
+.option-grid { gap:8px; }
+.option-btn { min-height:43px; padding:10px 12px; border:1px solid var(--border); border-radius:11px; background:var(--surface2); color:var(--text2); font-size:12px; font-weight:650; }
+.option-btn.selected { border-color:var(--accent2); background:var(--accent-light); color:var(--accent); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent2) 18%,transparent); }
+.checkbox-row { padding:13px; border:1px solid var(--border); border-radius:12px; background:var(--surface2); }
+.start-btn { min-height:52px; margin-top:22px; border-radius:14px; background:linear-gradient(110deg,#24445b,#397f7b); box-shadow:0 8px 18px rgba(36,68,91,.18); font-size:15px; font-weight:750; }
+.quiz-header { padding:18px 24px 12px; }
+.quiz-card,.memo-card { border:1px solid var(--border); border-radius:22px; box-shadow:0 10px 28px rgba(24,43,58,.07); }
+.quiz-question,.memo-term { letter-spacing:-.5px; }
+.quiz-progress-bar,.memo-prog-bar { border-radius:99px; overflow:hidden; background:var(--surface2); }
+.quiz-progress-fill,.memo-prog-fill { border-radius:99px; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+
+/* Learning record */
+.stats-screen { padding-top:28px; }
+.stats-trio { gap:10px; margin-top:22px; }
+.trio-card { padding:18px 12px; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+.trio-value { font-size:25px; font-weight:800; letter-spacing:-.8px; color:var(--text); }
+.trio-label { margin-top:5px; color:var(--text2); font-size:11px; font-weight:650; }
+.streak-row { margin-top:12px; padding:16px 18px; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+.stat-section { margin-top:14px; padding:18px; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+.stat-section-title { margin-bottom:14px; font-size:13px; font-weight:800; color:var(--text); }
+.gauge-track { border-radius:99px; background:var(--surface2); overflow:hidden; }
+.gauge-fill { border-radius:99px; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+
+/* Navigation */
+.bottom-nav { left:50%; transform:translateX(-50%); bottom:max(10px,env(safe-area-inset-bottom)); width:calc(100% - 28px); max-width:860px; min-height:66px; padding:6px 8px; border:1px solid var(--border); border-radius:19px; background:color-mix(in srgb,var(--surface) 94%,transparent); box-shadow:0 8px 28px rgba(24,43,58,.13); backdrop-filter:blur(18px); }
+.nav-btn { border-radius:13px; padding:8px 6px; gap:4px; }
+.nav-btn .nav-icon .ico { width:21px; height:21px; }
+.nav-btn .nav-label { font-size:10px; font-weight:700; }
+.nav-btn.active { color:var(--accent); background:var(--accent-light); }
+.nav-btn.active .nav-icon { transform:none; }
+.fab { right:max(28px,calc((100vw - 900px)/2 + 28px)); bottom:96px; width:54px; height:54px; border-radius:17px; background:linear-gradient(140deg,#24445b,#397f7b); box-shadow:0 8px 20px rgba(36,68,91,.28); }
+
+/* Dialogs, controls and feedback */
+.modal-overlay,.settings-overlay { background:rgba(10,22,30,.48); backdrop-filter:blur(5px); }
+.modal,.settings-panel { border:1px solid var(--border); border-radius:22px 22px 0 0; box-shadow:var(--shadow-lg); }
+.modal-title,.settings-title { font-family:'DM Sans',sans-serif; font-size:21px; font-weight:800; letter-spacing:-.5px; }
+.form-input,.form-select,.bulk-textarea { min-height:44px; border:1px solid var(--border); border-radius:11px; background:var(--surface2); }
+.form-input:focus,.form-select:focus,.bulk-textarea:focus { border-color:var(--accent2); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent2) 14%,transparent); }
+button { -webkit-tap-highlight-color:transparent; }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--accent2); outline-offset:2px; }
+button:active { transform:translateY(1px); }
+
+@media (min-width:700px) {
+  #app { max-width:900px; box-shadow:0 0 50px rgba(24,43,58,.045); }
+  .word-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  .today-hero { min-height:166px; }
+  .study-setup,.stats-screen,.analyze-screen { max-width:820px; margin:0 auto; }
+  .modal { max-width:680px; border-radius:22px; margin:24px; }
+  .modal-overlay { align-items:center; }
+}
+@media (max-width:520px) {
+  #app { max-width:100%; }
+  .header { padding:12px 16px; }
+  .header-logo { font-size:21px; }
+  .header-logo span { display:none; }
+  .today-hero { margin:14px 14px 14px; padding:19px 18px; min-height:136px; }
+  .th-num { font-size:40px; }
+  .search-bar { margin:0 14px 10px; }
+  .folder-bar { margin:0 14px 13px; }
+  .stats-bar { margin:0 14px 10px; }
+  .word-list { padding:3px 14px 108px; }
+  .study-setup,.stats-screen,.analyze-screen { padding:22px 15px 110px; }
+  .bottom-nav { width:calc(100% - 18px); bottom:max(7px,env(safe-area-inset-bottom)); }
+  .fab { right:18px; bottom:88px; width:50px; height:50px; }
+  .stats-trio { gap:7px; }
+  .trio-card { padding:15px 8px; }
+  .trio-value { font-size:22px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1424,7 +1608,7 @@ body {
 
   <!-- ── 헤더 ── -->
   <header class="header">
-    <div class="header-logo">MedLex <span>V-alpha</span></div>
+    <div class="header-logo">MedLex <span>의학용어 학습</span></div>
     <button class="icon-btn labeled" id="fileStatusBtn" title="데이터 백업·복원" aria-label="데이터 백업·복원"><span class="icon-glyph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg></span><span class="icon-label">백업</span></button>
     <button class="icon-btn labeled" id="settingsBtn" title="설정" aria-label="설정" style="position:relative">
       <span class="icon-glyph"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg></span><span class="icon-label">설정</span>
@@ -1475,7 +1659,7 @@ body {
       </div>
     </div>
     <div class="flip-hint" id="flipHint" hidden>
-      <span>카드를 탭하면 뒷면과 <b>기억 에너지</b>를 볼 수 있어요.</span>
+      <span>카드를 탭하면 뜻과 상세 정보를 확인할 수 있어요.</span>
       <button type="button" id="flipHintClose" aria-label="안내 닫기">✕</button>
     </div>
     <div class="word-list" id="wordList"></div>
@@ -1518,11 +1702,9 @@ body {
         <div class="setup-section-title">문제 개수</div>
         <div class="option-grid" id="countOptions">
           <button class="option-btn" data-group="count" data-val="20">20문제</button>
-          <button class="option-btn" data-group="count" data-val="40">40문제</button>
           <button class="option-btn" data-group="count" data-val="50">50문제</button>
-          <button class="option-btn" data-group="count" data-val="100">100문제</button>
           <button class="option-btn selected" data-group="count" data-val="all">전체</button>
-          <button class="option-btn" data-group="count" data-val="custom">직접입력</button>
+          
         </div>
         <!-- UX-13: 직접입력 칸 (직접입력 선택 시 표시) -->
         <div id="customCountWrap" style="display:none;margin-top:10px">
@@ -1558,8 +1740,8 @@ body {
         <div class="checkbox-row checked" id="smartModeToggle">
           <div class="custom-checkbox" id="smartCheckbox" style="background:var(--accent);border-color:var(--accent)">✓</div>
           <div style="flex:1">
-            <span class="checkbox-label">스마트 우선순위 큐 (HALO+BKT)</span>
-            <div style="font-size:11px;color:var(--text3);margin-top:2px">망각 위험군 + 미학습 단어를 우선 출제</div>
+            <span class="checkbox-label">취약한 단어 먼저 학습</span>
+            <div style="font-size:11px;color:var(--text3);margin-top:2px">자주 틀리거나 아직 익숙하지 않은 단어를 먼저 출제</div>
           </div>
           <!-- UX-14: 알고리즘 설명 버튼 -->
           <button id="algoInfoBtn" aria-label="스마트 출제 알고리즘 설명" style="flex-shrink:0;width:28px;height:28px;border-radius:50%;
@@ -1709,8 +1891,8 @@ body {
   ══════════════════════════════════════ -->
   <div class="screen" id="statsScreen">
     <div class="stats-screen">
-      <div class="stats-title">통계</div>
-      <div class="stats-sub">지금까지 쌓인 학습 기록</div>
+      <div class="stats-title">학습 기록</div>
+      <div class="stats-sub">학습량과 다시 확인할 단어를 점검합니다</div>
 
       <!-- ① 핵심 수치 3개 -->
       <div class="stats-trio">
@@ -1724,7 +1906,7 @@ body {
         </div>
         <div class="trio-card trio-gold">
           <div class="trio-value" id="statMastered">0</div>
-          <div class="trio-label">마스터</div>
+          <div class="trio-label">숙련 단어</div>
         </div>
       </div>
 
@@ -1758,7 +1940,7 @@ body {
 
       <!-- ④ 지식 확률 추이 (꺾은선) -->
       <div class="stat-section">
-        <div class="stat-section-title">지식 확률 추이 <span class="stat-section-sub">최근 14일</span></div>
+        <div class="stat-section-title">학습 추이 <span class="stat-section-sub">최근 14일</span></div>
         <div class="knowledge-chart-inner" id="knowledgeChart"></div>
       </div>
 
@@ -1776,97 +1958,6 @@ body {
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════
-       분석 화면 (V4.1 때 신설)
-  ══════════════════════════════════════ -->
-  <div class="screen" id="analyzeScreen">
-    <div class="analyze-screen">
-      <div class="stats-title">분석</div>
-      <div class="stats-sub">단어장의 구조를 탐색해보세요</div>
-
-      <!-- 분석 탭 전환 -->
-      <div class="analyze-tabs">
-        <button class="analyze-tab active" data-atab="bubble">계통 분포</button>
-        <button class="analyze-tab" data-atab="affix">접사 분포</button>
-        <button class="analyze-tab" data-atab="mindmap">마인드맵</button>
-        <button class="analyze-tab" data-atab="dict">사전</button>
-      </div>
-
-      <!-- 계통 버블 뷰 -->
-      <div class="analyze-panel active" id="atab-bubble">
-        <div class="analyze-hint">계통별 단어 수 · 버블을 탭하면 단어 목록이 펼쳐져요</div>
-        <div id="bubbleMap"></div>
-        <div class="bubble-detail" id="bubbleDetail" style="display:none">
-          <div class="bubble-detail-title" id="bubbleDetailTitle"></div>
-          <div class="bubble-detail-list" id="bubbleDetailList"></div>
-        </div>
-      </div>
-
-      <!-- 접사 분포 뷰 -->
-      <div class="analyze-panel" id="atab-affix">
-        <div class="analyze-hint">단어장에서 발견된 접두사 · 어근 · 접미사 빈도</div>
-        <div class="affix-dist-tabs">
-          <button class="affix-dist-tab active" data-dtab="roots">어근</button>
-          <button class="affix-dist-tab" data-dtab="prefixes">접두사</button>
-          <button class="affix-dist-tab" data-dtab="suffixes">접미사</button>
-          <button class="affix-dist-tab" data-dtab="unclassified">미분류</button>
-        </div>
-        <div id="affixDistChart"></div>
-      </div>
-
-      <!-- 마인드맵 뷰 -->
-      <div class="analyze-panel" id="atab-mindmap">
-        <div class="analyze-hint">어근을 선택하면 파생 단어들이 펼쳐져요 · 드래그로 이동, 버튼으로 확대/축소</div>
-        <div class="mindmap-root-picker" id="mindmapPicker"></div>
-        <!-- UX-11: pan/zoom 가능한 컨테이너 -->
-        <div class="mindmap-wrap" id="mindmapWrap">
-          <div class="mindmap-zoom-btns">
-            <button class="mindmap-zoom-btn" id="mmZoomIn" title="확대">＋</button>
-            <button class="mindmap-zoom-btn" id="mmZoomOut" title="축소">－</button>
-            <button class="mindmap-zoom-btn" id="mmZoomReset" title="초기화" style="font-size:11px">↺</button>
-          </div>
-          <svg id="mindmapSvg" width="100%" style="overflow:visible;display:block"></svg>
-        </div>
-      </div>
-
-      <!-- 사전 관리 뷰 (V4.2 신설) -->
-      <div class="analyze-panel" id="atab-dict">
-        <div class="analyze-hint">내장 사전에 없는 접사를 직접 추가할 수 있어요. JSON 내보내기에 포함되어 백업됩니다.</div>
-
-        <!-- 추가 폼 -->
-        <div class="dict-add-form">
-          <div class="dict-form-row">
-            <select class="dict-select" id="dictType">
-              <option value="prefixes">접두사</option>
-              <option value="roots" selected>어근</option>
-              <option value="suffixes">접미사</option>
-            </select>
-            <input class="dict-input" id="dictAffix" placeholder="접사 (예: hepato)">
-          </div>
-          <div class="dict-form-row">
-            <input class="dict-input" id="dictMeaning" placeholder="뜻 (예: 간)">
-            <input class="dict-input" id="dictCategory" placeholder="카테고리 (예: 소화기계)">
-          </div>
-          <button class="dict-add-btn" id="dictAddBtn">＋ 추가</button>
-        </div>
-
-        <!-- 사용자 접사 목록 탭 -->
-        <div class="affix-dist-tabs" style="margin-bottom:10px">
-          <button class="affix-dist-tab active" data-utab="roots">어근</button>
-          <button class="affix-dist-tab" data-utab="prefixes">접두사</button>
-          <button class="affix-dist-tab" data-utab="suffixes">접미사</button>
-        </div>
-        <div id="userAffixList"></div>
-
-        <!-- 내장 사전 미리보기 -->
-        <div class="dict-builtin-toggle" id="dictBuiltinToggle">
-          ▶ 내장 사전 미리보기
-        </div>
-        <div id="dictBuiltinPreview" style="display:none"></div>
-      </div>
-    </div>
-  </div>
-
   <!-- ── 하단 내비게이션 ── -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="navHome" style="position:relative">
@@ -1878,13 +1969,10 @@ body {
       <span class="kbd-badge" id="kbdStudy"></span>
     </button>
     <button class="nav-btn" id="navStats" style="position:relative">
-      <span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span class="nav-label">통계</span>
+      <span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span class="nav-label">기록</span>
       <span class="kbd-badge" id="kbdStats"></span>
     </button>
-    <button class="nav-btn" id="navAnalyze" style="position:relative">
-      <span class="nav-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5l-5.1-10.1a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span><span class="nav-label">분석</span>
-      <span class="kbd-badge" id="kbdAnalyze"></span>
-    </button>
+
   </nav>
 
   <!-- FAB 추가 버튼 -->
@@ -1988,14 +2076,14 @@ body {
         <button class="settings-close" id="settingsClose">✕</button>
       </div>
       <div class="settings-tabs">
-        <button class="settings-tab active" data-tab="shortcuts">단축키</button>
-        <button class="settings-tab" data-tab="prefs">환경설정</button>
+        <button class="settings-tab" data-tab="shortcuts">단축키</button>
+        <button class="settings-tab active" data-tab="prefs">환경설정</button>
         <button class="settings-tab" data-tab="actions">데이터</button>
       </div>
       <div class="settings-body">
 
         <!-- 단축키 탭 -->
-        <div class="settings-tab-content active" id="tab-shortcuts">
+        <div class="settings-tab-content" id="tab-shortcuts">
           <div style="font-size:12px;color:var(--text3);margin-bottom:14px;line-height:1.6">
             키를 클릭하고 새 단축키를 누르세요. <b>Ctrl·Alt·Shift</b> 조합 가능.
           </div>
@@ -2010,12 +2098,10 @@ body {
         </div>
 
         <!-- 환경설정 탭 -->
-        <div class="settings-tab-content" id="tab-prefs">
+        <div class="settings-tab-content active" id="tab-prefs">
           <div class="pref-section">
             <div class="pref-section-title">도움말</div>
-            <button class="settings-action-btn" style="width:100%;padding:12px;font-size:13px;" onclick="tourStart(true); closeSettings();">
-              기능 투어 다시 보기
-            </button>
+
             <div style="font-size:12px;color:var(--text2);margin-top:10px;text-align:center">피드백·문의: <a href="mailto:medlexjw@gmail.com" style="color:var(--accent)">medlexjw@gmail.com</a></div>
           </div>
           <div class="pref-section">
@@ -3062,7 +3148,6 @@ const DEFAULT_SHORTCUTS = {
   goHome:       { label: '단어장 탭',      sub: '어디서든',       key: '1',          ctrl: false, alt: false, shift: false },
   goStudy:      { label: '학습 탭',        sub: '어디서든',       key: '2',          ctrl: false, alt: false, shift: false },
   goStats:      { label: '통계 탭',        sub: '어디서든',       key: '3',          ctrl: false, alt: false, shift: false },
-  goAnalyze:    { label: '분석 탭',        sub: '어디서든',       key: '4',          ctrl: false, alt: false, shift: false }, // CODE-02/UX-09
   startStudy:   { label: '학습 시작',      sub: '학습 설정 화면', key: 'Enter',      ctrl: false, alt: false, shift: false },
   nextQuestion: { label: '다음 문제',      sub: '정답 확인 후',   key: 'ArrowRight', ctrl: false, alt: false, shift: false },
   submitAnswer: { label: '정답 제출',      sub: '주관식 문제',    key: 'Enter',      ctrl: false, alt: false, shift: false },
@@ -3315,23 +3400,20 @@ function showShortcutHint(msg) {
 }
 
 // ── 화면 전환 ──
-const screens = ['homeScreen', 'studySetupScreen', 'memoScreen', 'quizScreen', 'resultScreen', 'statsScreen', 'analyzeScreen'];
+const screens = ['homeScreen', 'studySetupScreen', 'memoScreen', 'quizScreen', 'resultScreen', 'statsScreen'];
 function showScreen(id) {
   screens.forEach(s => document.getElementById(s).classList.remove('active'));
   document.getElementById(id).classList.add('active');
   const navHome = document.getElementById('navHome');
   const navStudy = document.getElementById('navStudy');
   const navStats = document.getElementById('navStats');
-  const navAnalyze = document.getElementById('navAnalyze');
-  [navHome, navStudy, navStats, navAnalyze].forEach(b => b && b.classList.remove('active'));
+  [navHome, navStudy, navStats].forEach(b => b && b.classList.remove('active'));
   if (id === 'homeScreen')       { navHome.classList.add('active');    document.getElementById('fabAdd').style.display = 'flex'; }
   else if (id === 'studySetupScreen') { navStudy.classList.add('active');   document.getElementById('fabAdd').style.display = 'none'; }
   else if (id === 'statsScreen') { navStats.classList.add('active');   document.getElementById('fabAdd').style.display = 'none'; }
-  else if (id === 'analyzeScreen') { navAnalyze.classList.add('active'); document.getElementById('fabAdd').style.display = 'none'; }
   else { document.getElementById('fabAdd').style.display = 'none'; }
   if (id === 'homeScreen')    renderWordList();
   if (id === 'statsScreen')   renderStats();
-  if (id === 'analyzeScreen') renderAnalyze();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -4778,20 +4860,6 @@ const CAT_META = {
   '미분류':   { icon:'미', color:'#aaa' },
 };
 
-// 현재 활성 분석 탭 추적
-let activeAnalyzeTab = 'bubble';
-let activeDistTab = 'roots';
-let activeMindmapRoot = null;
-
-function renderAnalyze() {
-  switch(activeAnalyzeTab) {
-    case 'bubble':  renderBubbleMap(); break;
-    case 'affix':   renderAffixDist(); break;
-    case 'mindmap': renderMindmap();   break;
-    case 'dict':    renderDictTab();   break;
-  }
-}
-
 // ── 계통 버블 맵 ──────────────────────────────
 function renderBubbleMap() {
   if (!words.length) {
@@ -5067,164 +5135,24 @@ function _initMindmapPanZoom(wrap, svg) {
   document.getElementById('mmZoomReset').onclick = () => { _mmTransform = { x:0, y:0, scale:1 }; _applyMmTransform(svg); };
 }
 
-// ── 사전 탭 렌더링 ─────────────────────────────────────
-let activeUserAffixTab = 'roots';
-
-function renderDictTab() {
-  renderUserAffixList();
-}
-
-function renderUserAffixList() {
-  const list = document.getElementById('userAffixList');
-  if (!list) return;
-  const items = userAffixes[activeUserAffixTab] || [];
-  if (!items.length) {
-    list.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:20px">추가된 접사가 없어요. 위 폼으로 추가해보세요!</div>';
-    return;
-  }
-  // BUGFIX: onclick 인라인 대신 data 속성 + addEventListener.
-  // 렌더링 시점의 탭 값을 클로저로 고정해 탭 전환 타이밍 문제도 함께 방지.
-  const tabAtRender = activeUserAffixTab;
-  list.innerHTML = items.map(item => `
-    <div class="user-affix-item">
-      <div class="user-affix-tag">${escHtml(item.affix)}</div>
-      <div class="user-affix-meaning">${escHtml(item.meaning)}</div>
-      <div class="user-affix-cat">${escHtml(item.category || '사용자')}</div>
-      <button class="user-affix-del" data-affix="${escHtml(item.affix)}" title="삭제">✕</button>
-    </div>`).join('');
-  list.querySelectorAll('.user-affix-del').forEach(btn => {
-    btn.addEventListener('click', () => removeUserAffix(tabAtRender, btn.dataset.affix));
-  });
-}
-
-function renderBuiltinPreview() {
-  const el = document.getElementById('dictBuiltinPreview');
-  if (!el) return;
-  const type = activeUserAffixTab;
-  const items = MEDICAL_AFFIXES[type] || [];
-  el.innerHTML = `<div style="background:var(--surface);border-radius:var(--radius);border:1.5px solid var(--border);padding:12px;margin-top:8px">` +
-    items.map(it => `<div class="builtin-affix-row">
-      <div class="builtin-tag">${escHtml(it.affix)}</div>
-      <div class="builtin-meaning">${escHtml(it.meaning)}</div>
-      <div class="builtin-cat">${escHtml(it.category)}</div>
-    </div>`).join('') + `</div>`;
-}
-
-function initDictTab() {
-  // 사전 추가 버튼
-  document.getElementById('dictAddBtn').addEventListener('click', () => {
-    const type    = document.getElementById('dictType').value;
-    const affix   = document.getElementById('dictAffix').value;
-    const meaning = document.getElementById('dictMeaning').value;
-    const cat     = document.getElementById('dictCategory').value;
-    if (!affix.trim() || !meaning.trim()) { showToast('접사와 뜻을 입력해주세요'); return; }
-    const ok = addUserAffix(type, affix, meaning, cat);
-    if (!ok) { showToast('이미 존재하는 접사예요'); return; }
-    document.getElementById('dictAffix').value = '';
-    document.getElementById('dictMeaning').value = '';
-    document.getElementById('dictCategory').value = '';
-    activeUserAffixTab = type;
-    document.querySelectorAll('[data-utab]').forEach(b => b.classList.toggle('active', b.dataset.utab === type));
-    renderUserAffixList();
-    // 모달에서 입력 중인 단어가 있으면 분석 즉시 재실행
-    const currentTerm = document.getElementById('inputTerm')?.value;
-    if (currentTerm) runAffixAnalysis(currentTerm);
-    showToast('접사가 추가됐어요 ✓');
-  });
-  document.getElementById('dictAffix').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('dictMeaning').focus(); });
-  document.getElementById('dictMeaning').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('dictAddBtn').click(); });
-
-  // 사용자 접사 탭 전환
-  document.querySelectorAll('[data-utab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-utab]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeUserAffixTab = btn.dataset.utab;
-      renderUserAffixList();
-      // 내장 사전 미리보기가 열려 있으면 갱신
-      const preview = document.getElementById('dictBuiltinPreview');
-      if (preview && preview.style.display !== 'none') renderBuiltinPreview();
-    });
-  });
-
-  // 내장 사전 토글
-  document.getElementById('dictBuiltinToggle').addEventListener('click', () => {
-    const preview = document.getElementById('dictBuiltinPreview');
-    const toggle  = document.getElementById('dictBuiltinToggle');
-    if (preview.style.display === 'none') {
-      renderBuiltinPreview();
-      preview.style.display = 'block';
-      toggle.textContent = '▼ 내장 사전 닫기';
-    } else {
-      preview.style.display = 'none';
-      toggle.textContent = '▶ 내장 사전 미리보기';
-    }
-  });
-}
-
-
-function initAnalyzeTabs() {
-  document.querySelectorAll('.analyze-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.analyze-tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.analyze-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      activeAnalyzeTab = btn.dataset.atab;
-      document.getElementById('atab-' + activeAnalyzeTab).classList.add('active');
-      renderAnalyze();
-    });
-  });
-
-  // 접사 분포 탭(data-dtab)에만 적용. 사전 탭(data-utab)이 같은 클래스를 써서 잘못 연결되던 버그 수정
-  document.querySelectorAll('.affix-dist-tab[data-dtab]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.affix-dist-tab[data-dtab]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeDistTab = btn.dataset.dtab;
-      renderAffixDist();
-    });
-  });
-
-  initDictTab();
-}
-
 // ═══════════════════════════════════════════════════════════════
 // ── 내보내기 / 가져오기
 // ═══════════════════════════════════════════════════════════════
 // 내보내기 파일명에 날짜 포함 (medlex_backup_YYYYMMDD.json)
 // 날짜는 UTC가 아니라 기기의 현지 날짜 기준 (한국에서 오전 0~9시에 전날 날짜로 찍히던 문제 수정)
-async function exportData() {
+function exportData() {
   const data = buildExportData();
-  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
   const d = new Date();
   const dateStr = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-  const fileName = `medlex_backup_${dateStr}.json`;
-  const markDone = () => {
-    try { localStorage.setItem('medlex_last_export', String(Date.now())); } catch (e) {}
-    updateFileStatusUI();
-    showToast('내보내기 완료');
-  };
-  // 안드로이드 앱(Capacitor): a.download가 동작하지 않으므로 파일로 쓴 뒤 공유 창으로 저장
-  const cap = window.Capacitor, P = cap && cap.Plugins;
-  if (cap && cap.isNativePlatform && cap.isNativePlatform()) {
-    if (!(P && P.Filesystem && P.Share)) { showToast('앱에 저장 기능이 포함되지 않았어요'); return; }
-    try {
-      const res = await P.Filesystem.writeFile({ path: fileName, data: json, directory: 'CACHE', encoding: 'utf8' });
-      await P.Share.share({ title: '의학용어 사전 백업', url: res.uri, dialogTitle: '백업 파일 저장' });
-      markDone();
-    } catch (e) {
-      const msg = String((e && e.message) || e);
-      if (!/cancel/i.test(msg)) showToast('내보내기 실패: ' + msg);
-    }
-    return;
-  }
-  const blob = new Blob([json], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = fileName; a.style.display = 'none';
+  a.href = url; a.download = `medlex_backup_${dateStr}.json`; a.style.display = 'none';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10000);  // 바로 해제하면 일부 브라우저에서 다운로드가 끊김
-  markDone();
+  try { localStorage.setItem('medlex_last_export', String(Date.now())); } catch (e) {}
+  updateFileStatusUI();
+  showToast('내보내기 완료');
 }
 
 // 가져오기 — UX-01: confirm → showConfirm
@@ -5365,11 +5293,9 @@ function applyShortcutBadgeToggle() {
   if (showShortcutBadges) updateShortcutBadges();
 }
 
-// CODE-02: goAnalyze 배지 포함
 const badgeMap = {
   openSettings: 'kbdSettings', addWord: 'kbdAdd',
   goHome: 'kbdHome', goStudy: 'kbdStudy', goStats: 'kbdStats',
-  goAnalyze: 'kbdAnalyze',
   startStudy: 'kbdStartStudy', hint: 'kbdHint',
   submitAnswer: 'kbdSubmit', nextQuestion: 'kbdNext',
   retryWrong: 'kbdRetry', resultHome: 'kbdResultHome',
@@ -5410,12 +5336,9 @@ document.addEventListener('keydown', function(e) {
     return e.key === sc.key && e.ctrlKey === sc.ctrl && e.altKey === sc.alt && e.shiftKey === sc.shift;
   }
 
-  // BUGFIX(핵심): goHome/goStudy/goStats/goAnalyze의 기본 단축키가 숫자 1~4이고,
-  // 퀴즈 화면의 4지선다 보기 선택도 같은 숫자 1~4를 쓰고 있어서 완전히 충돌했음.
-  // 퀴즈 화면에서 아직 정답을 고르지 않은 4지선다 문제를 풀고 있을 때(보기를
-  // 선택하려는 순간)는 탭 이동 단축키보다 보기 선택이 우선하도록, 이 네 개의
-  // 탭 이동 단축키만 이 구간에서 건너뛰게 함. 이게 없으면 정답이든 오답이든
-  // 숫자 키로 고르려는 순간 화면 자체가 바뀌어버려 "선택이 전혀 안 먹힌다"는
+  // BUGFIX(핵심): 탭 이동 단축키와 퀴즈 보기 선택 키가 충돌하던 문제를 방지함.
+    // 퀴즈 화면에서 아직 정답을 고르지 않은 4지선다 문제를 풀고 있을 때(보기를
+      // 숫자 키로 고르려는 순간 화면 자체가 바뀌어버려 "선택이 전혀 안 먹힌다"는
   // 증상으로 나타났음 (마우스 클릭은 이 충돌과 무관해서 정상 동작했음).
   const inActiveMcQuiz = activeScreen === 'quizScreen' && !quizAnswered
     && document.getElementById('mcArea').style.display !== 'none';
@@ -5426,8 +5349,6 @@ document.addEventListener('keydown', function(e) {
     if (matches('goHome')) { showScreen('homeScreen'); showShortcutHint('단어장'); e.preventDefault(); return; }
     if (matches('goStudy')) { setupStudyScreen(); showScreen('studySetupScreen'); showShortcutHint('학습'); e.preventDefault(); return; }
     if (matches('goStats')) { showScreen('statsScreen'); showShortcutHint('통계'); e.preventDefault(); return; }
-    // CODE-02: 분석 탭 단축키
-    if (matches('goAnalyze')) { showScreen('analyzeScreen'); renderAnalyze(); showShortcutHint('분석'); e.preventDefault(); return; }
   }
 
   if (activeScreen === 'homeScreen') {
@@ -5570,7 +5491,6 @@ document.getElementById('newFolderInput').addEventListener('keydown', e => {
 document.getElementById('navHome').addEventListener('click', () => showScreen('homeScreen'));
 document.getElementById('navStudy').addEventListener('click', () => { setupStudyScreen(); showScreen('studySetupScreen'); });
 document.getElementById('navStats').addEventListener('click', () => showScreen('statsScreen'));
-document.getElementById('navAnalyze').addEventListener('click', () => showScreen('analyzeScreen'));
 
 // 학습 설정 옵션 버튼 - 그룹 캐시로 DOM 재탐색 방지
 const _optionGroupCache = {};
@@ -5740,12 +5660,6 @@ const TOUR_STEPS = [
     position: 'top',
   },
   {
-    target: 'navAnalyze',
-    title: '분석 탭',
-    desc: '의학 접사(어근·접두사·접미사)를 분석해줘요. cardiomegaly → cardio + megaly 이런 식으로 단어 구조를 이해할 수 있어요.',
-    position: 'top',
-  },
-  {
     target: 'settingsBtn',
     title: '설정',
     desc: '다크모드, 단축키, 데이터 내보내기/가져오기 등을 여기서 설정해요.',
@@ -5910,7 +5824,6 @@ renderChipSettings();
 renderWordList();
 renderFolderSelects();
 updateShortcutBadges();
-initAnalyzeTabs();
 
 // 툴팁 투어 — 첫 방문자에게만 자동 실행
 setTimeout(() => tourStart(), 800);
@@ -6461,44 +6374,6 @@ document.addEventListener('visibilitychange', () => {
       showToast(r === 'ok' ? '복원 지점을 만들었어요' : r === 'same' ? '이미 같은 상태의 복원 지점이 있어요' : r === 'empty' ? '저장할 단어가 없어요' : '복원 지점을 만들 수 없어요');
       renderRestoreList();
     });
-  });
-})();
-
-// ═══ 안드로이드 뒤로가기 버튼: 앱이 바로 꺼지지 않고 창 닫기 → 이전 화면 → 홈 순서로 이동 ═══
-(function () {
-  const cap = window.Capacitor, App = cap && cap.Plugins && cap.Plugins.App;
-  if (!(cap && cap.isNativePlatform && cap.isNativePlatform() && App)) return;
-  let lastBack = 0;
-  const el = id => document.getElementById(id);
-  const isOpen = id => { const e = el(id); return !!(e && e.classList.contains('open')); };
-  const dismiss = id => () => el(id).classList.remove('open');
-  const layers = [
-    ['confirmOverlay', dismiss('confirmOverlay')],
-    ['algoInfoOverlay', () => closeAlgoInfo()],
-    ['bulkModal', dismiss('bulkModal')],
-    ['assignModal', dismiss('assignModal')],
-    ['settingsOverlay', () => closeSettings()],
-    ['folderModal', () => closeFolderModal()],
-    ['wordModal', () => closeModal()]
-  ];
-  App.addListener('backButton', () => {
-    for (const [id, close] of layers) { if (isOpen(id)) { close(); return; } }
-    const menu = document.querySelector('.card-menu.open');
-    if (menu) { menu.classList.remove('open'); return; }
-    const active = document.querySelector('.screen.active');
-    const scr = active && active.id;
-    if (scr === 'quizScreen') {
-      showConfirm('학습을 그만할까요? 지금까지 푼 문제는 결과로 정리돼요.', () => {
-        if (quizResults.length > 0) endQuiz(); else showScreen('studySetupScreen');
-      }, { title: '학습 종료', okLabel: '그만하기', danger: true });
-      return;
-    }
-    if (scr === 'memoScreen') { showScreen('studySetupScreen'); return; }
-    if (scr && scr !== 'homeScreen') { showScreen('homeScreen'); return; }
-    const now = Date.now();
-    if (now - lastBack < 2000) { App.exitApp(); return; }
-    lastBack = now;
-    showToast('한 번 더 누르면 앱이 종료돼요');
   });
 })();
 </script>
